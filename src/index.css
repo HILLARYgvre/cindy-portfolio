@@ -1,0 +1,179 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
+@import 'tailwindcss';
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: auto;
+}
+
+body {
+  font-family: 'Manrope', sans-serif;
+  background: #fbf8fc;
+  color: #211525;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-mono {
+  font-family: 'DM Mono', monospace;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.28;
+  background-image:
+    linear-gradient(rgba(15, 23, 42, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15, 23, 42, 0.035) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: linear-gradient(to bottom, black, transparent 75%);
+}
+
+::selection {
+  background: rgba(214, 2, 112, 0.28);
+  color: #fff;
+}
+
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #e4e0f8;
+  border-radius: 99px;
+}
+
+@keyframes marquee {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 22s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+.project-card {
+  isolation: isolate;
+  transform-style: preserve-3d;
+}
+
+.project-backdrop {
+  opacity: 0.58;
+  filter: saturate(0.96) contrast(1.05);
+  transform: scale(1.02);
+  transition:
+    opacity 0.7s ease,
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.7s ease;
+}
+
+.project-card:hover .project-backdrop {
+  opacity: 0.72;
+  filter: saturate(1.1) contrast(1.08);
+  transform: scale(1.1);
+}
+
+.project-content {
+  transition:
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.4s ease;
+}
+
+.project-card:hover .project-content {
+  transform: translateY(-4px);
+  background: rgba(255, 255, 255, 0.88) !important;
+}
+
+.project-shine {
+  background: linear-gradient(115deg, transparent 25%, rgba(255, 255, 255, 0.42) 46%, transparent 65%);
+  transform: translateX(-130%);
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.project-card:hover .project-shine {
+  transform: translateX(130%);
+}
+
+.smoke-scene {
+  z-index: 0;
+  opacity: 0.48;
+}
+
+.smoke {
+  position: absolute;
+  width: 36rem;
+  height: 36rem;
+  border-radius: 999px;
+  filter: blur(85px);
+  mix-blend-mode: multiply;
+  will-change: transform;
+}
+
+.smoke-one {
+  top: -14rem;
+  right: -11rem;
+  background: radial-gradient(circle, rgba(0, 56, 168, 0.15), rgba(155, 79, 150, 0.07) 48%, transparent 70%);
+  animation: smoke-drift 15s ease-in-out infinite alternate;
+}
+
+.smoke-two {
+  top: 40%;
+  left: -16rem;
+  background: radial-gradient(circle, rgba(214, 2, 112, 0.14), rgba(155, 79, 150, 0.06) 50%, transparent 72%);
+  animation: smoke-drift 19s ease-in-out -6s infinite alternate-reverse;
+}
+
+.smoke-three {
+  right: 8%;
+  bottom: -20rem;
+  background: radial-gradient(circle, rgba(155, 79, 150, 0.13), rgba(0, 56, 168, 0.05) 55%, transparent 72%);
+  animation: smoke-pulse 13s ease-in-out infinite alternate;
+}
+
+@keyframes smoke-drift {
+  from { translate: -4% -2%; scale: 0.92; opacity: 0.65; }
+  to { translate: 8% 7%; scale: 1.12; opacity: 1; }
+}
+
+@keyframes smoke-pulse {
+  from { scale: 0.88; opacity: 0.45; }
+  to { scale: 1.15; opacity: 0.9; }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateX(-50%) translateY(16px); }
+  to   { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+.cursor-blink {
+  animation: blink 0.9s step-end infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track,
+  .cursor-blink,
+  .smoke {
+    animation: none;
+  }
+
+  .project-shine {
+    display: none;
+  }
+}

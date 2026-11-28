@@ -1,0 +1,11 @@
+{
+  "title": "Cindy Portfolio",
+  "description": "Portfolio of Cindy Hillary Guinevere Posumah — Information Systems student, UI/UX designer, and web developer.",
+  "robots": {
+    "index": true
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
