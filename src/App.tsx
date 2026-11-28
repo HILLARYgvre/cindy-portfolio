@@ -87,18 +87,18 @@ export const DATA = {
 // ─────────────────────────────────────────────────────────
 
 export const C = {
-  pink:   "#b24c72",
-  purple: "#765d7e",
-  blue:   "#3f6188",
-  grad:   "linear-gradient(135deg, #b65a7a 0%, #77627f 48%, #456b91 100%)",
-  gradH:  "linear-gradient(90deg, #b65a7a 0%, #77627f 48%, #456b91 100%)",
-  bg:     "#f8f8fa",
+  pink:   "#0f766e",
+  purple: "#526b7a",
+  blue:   "#315c83",
+  grad:   "linear-gradient(135deg, #0f766e 0%, #4f6d7a 50%, #334e68 100%)",
+  gradH:  "linear-gradient(90deg, #0f766e 0%, #4f6d7a 50%, #334e68 100%)",
+  bg:     "#f6f8f8",
   card:   "#ffffff",
-  cardAlt:"#f3f1f4",
-  border: "#e7e3e8",
-  text:   "#24212a",
-  sub:    "#5c5764",
-  muted:  "#98929e",
+  cardAlt:"#eef3f3",
+  border: "#e0e7e7",
+  text:   "#172326",
+  sub:    "#526165",
+  muted:  "#8a989b",
 };
 
 // ── Hooks ─────────────────────────────────────────────────
@@ -836,7 +836,7 @@ export default function App() {
 
       {/* ══ FOOTER ══ */}
       <footer className="relative z-10 flex items-center justify-between px-4 sm:px-8 py-5"
-        style={{ background: "rgba(248,248,250,0.94)", borderTop: `1px solid ${C.border}` }}>
+        style={{ background: "rgba(246,248,248,0.94)", borderTop: `1px solid ${C.border}` }}>
         <p className="hidden text-[10px] font-mono font-medium md:block sm:text-[11px]" style={{ color: C.sub }}>
           {DATA.name}
         </p>
