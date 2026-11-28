@@ -3,6 +3,7 @@ import moneyTrackerOverview from "./imports/money-tracker/overview.png";
 import moneyTrackerAnalytics from "./imports/money-tracker/analytics.png";
 import moneyTrackerWallets from "./imports/money-tracker/wallets.png";
 import moneyTrackerTransaction from "./imports/money-tracker/add-transaction.png";
+import supporterJersey from "./imports/design-projects/supporter-jersey.jpg";
 import tekkenTopiaCover from "./imports/web-projects/tekken-topia.png";
 import kantinUiCover from "./imports/web-projects/kantin-ui-prototype.png";
 import pkOsisCover from "./imports/web-projects/pk-osis-smansa.png";
@@ -61,6 +62,7 @@ export const DATA = {
   projects: [
     // Newest first: add every new project at the top of this list.
     // type accepts "Web", "Design", or "App". Leave link empty while it is not published.
+    { title: "SMANSA Supporter Jersey", type: "Design", description: "A varsity-inspired supporter jersey created for SMAN 1 Manado, featuring a navy, white, and red identity with custom front and back graphics.", tags: ["Apparel Design", "Jersey", "Brand Identity"], link: "", image: supporterJersey },
     { title: "PK–OSIS SMAN 1 Manado", type: "Web", description: "The official profile website for Perwakilan Kelas and OSIS SMA Negeri 1 Manado, presenting the organization, programs, gallery, and contact information.", tags: ["React", "Organization Website", "Responsive"], link: "https://peksis25.vercel.app", image: pkOsisCover },
     { title: "KantinUI", type: "Web", status: "Prototype", description: "An interactive canteen discovery prototype for Universitas Indonesia, combining campus maps, food search, price filters, crowd status, routes, menus, and favorites.", tags: ["Prototype", "UI/UX", "Responsive Web"], link: "https://proto-kantin-ui.vercel.app", image: kantinUiCover },
     { title: "TEKKEN-TOPIA: Pixel Brawl", type: "Web", description: "A 2D pixel arcade fighting game inspired by Tekken and Growtopia, featuring 1P versus CPU and 2P local-versus game modes.", tags: ["React", "2D Game", "Pixel Art"], link: "https://gamehihiu.vercel.app", image: tekkenTopiaCover },

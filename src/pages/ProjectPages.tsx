@@ -47,10 +47,11 @@ function PageBackdrop() {
 }
 
 export function DesignGalleryPage() {
-  const project = designProjects[0];
+  const project = designProjects.find((item) => item.title === "Money Tracker");
   if (!project) return <NotFoundPage />;
 
   const gallery = "gallery" in project ? project.gallery : [project.image];
+  const otherDesigns = designProjects.filter((item) => item.title !== project.title);
   const screenDetails = [
     { label: "Overview", note: "Balance, transactions, and quick actions" },
     { label: "Analytics", note: "Spending patterns and smart insights" },
@@ -182,6 +183,55 @@ export function DesignGalleryPage() {
             </div>
           </div>
         </section>
+
+        {otherDesigns.length > 0 && (
+          <section className="mx-auto max-w-[1180px] px-5 py-16 sm:px-8 lg:py-24">
+            <div className="mb-10">
+              <p className="font-mono text-[10px] font-medium uppercase tracking-[0.23em]" style={{ color: C.purple }}>
+                Additional design work
+              </p>
+              <h2 className="mt-3 text-4xl font-extrabold tracking-[-0.05em] sm:text-5xl">Identity beyond the screen.</h2>
+            </div>
+            <div className="grid gap-6">
+              {otherDesigns.map((item, index) => (
+                <motion.article
+                  key={item.title}
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{ duration: 0.6 }}
+                  className="group grid overflow-hidden rounded-[30px] bg-white lg:grid-cols-[1.15fr_.85fr]"
+                  style={{ border: `1px solid ${C.border}`, boxShadow: "0 24px 70px rgba(15,23,42,.08)" }}
+                >
+                  <div className="relative flex min-h-[420px] items-center justify-center overflow-hidden bg-[#f2f3f7] p-7">
+                    <img src={item.image} alt="" aria-hidden className="absolute inset-0 h-full w-full scale-110 object-cover opacity-15 blur-2xl" />
+                    <img
+                      src={item.image}
+                      alt={item.title}
+                      className="relative max-h-[570px] w-full object-contain transition-transform duration-700 group-hover:scale-[1.035]"
+                    />
+                    <span className="absolute left-5 top-5 rounded-full bg-white/90 px-3 py-1.5 font-mono text-[9px] uppercase tracking-widest backdrop-blur">
+                      {String(index + 1).padStart(2, "0")} · Apparel
+                    </span>
+                  </div>
+                  <div className="flex flex-col justify-center p-7 sm:p-10">
+                    <p className="font-mono text-[9px] uppercase tracking-[0.2em]" style={{ color: C.purple }}>Supporter identity</p>
+                    <h3 className="mt-4 text-3xl font-extrabold tracking-[-0.045em] sm:text-4xl">{item.title}</h3>
+                    <p className="mt-5 text-sm leading-7" style={{ color: C.sub }}>{item.description}</p>
+                    <div className="mt-7 flex flex-wrap gap-2">
+                      {item.tags.map((tag) => (
+                        <span key={tag} className="rounded-full px-3 py-1.5 font-mono text-[9px] uppercase tracking-wider"
+                          style={{ color: C.purple, background: `${C.purple}0d`, border: `1px solid ${C.purple}20` }}>
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </motion.article>
+              ))}
+            </div>
+          </section>
+        )}
 
         <section className="px-5 py-16 sm:px-8 lg:py-24">
           <div className="mx-auto flex max-w-[1180px] flex-col items-start justify-between gap-8 rounded-[32px] bg-[#11142f] p-8 text-white sm:p-12 lg:flex-row lg:items-center">
