@@ -55,7 +55,7 @@ export const DATA = {
   ],
   languages: [
     { language: "Bahasa Indonesia", level: "Native / First Language", proficiency: 100 },
-    { language: "English", level: "Intermediate", proficiency: 68 },
+    { language: "English", level: "Advanced", proficiency: 85 },
     { language: "Deutsch", level: "Beginner", proficiency: 28 },
   ],
   projects: [
