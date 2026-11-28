@@ -53,6 +53,11 @@ export const DATA = {
     { degree: "S1 Information Systems", school: "Universitas Indonesia — Fasilkom UI", period: "2026 — Present", note: "Faculty of Computer Science" },
     { degree: "Senior High School", school: "SMAN 1 MANADO", period: "2023 — 2026", note: "" },
   ],
+  languages: [
+    { language: "Bahasa Indonesia", level: "Native / First Language", proficiency: 100 },
+    { language: "English", level: "Intermediate", proficiency: 68 },
+    { language: "Deutsch", level: "Beginner", proficiency: 28 },
+  ],
   projects: [
     // Newest first: add every new project at the top of this list.
     // type accepts "Web", "Design", or "App". Leave link empty while it is not published.
@@ -389,6 +394,7 @@ const NAV = [
   { id: "experience", label: "Exp." },
   { id: "education", label: "Edu." },
   { id: "projects", label: "Projects" },
+  { id: "languages", label: "Lang." },
   { id: "hobbies", label: "Hobbies" },
 ];
 
@@ -816,6 +822,52 @@ export default function App() {
                     </button>
                   </div>
                 </div>
+              </div>
+            </Reveal>
+          </section>
+
+          {/* ── LANGUAGES ── */}
+          <section id="languages" className="lg:col-span-12 lg:pt-12">
+            <Reveal delay={80}>
+              <SectionHeading color={C.blue}>Languages</SectionHeading>
+              <div className="grid gap-3 sm:grid-cols-3">
+                {DATA.languages.map((item, index) => {
+                  const accent = [C.pink, C.purple, C.blue][index];
+                  return (
+                    <motion.div
+                      key={item.language}
+                      initial={{ opacity: 0, y: 20 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true, amount: 0.4 }}
+                      transition={{ delay: index * 0.1 }}
+                      whileHover={{ y: -4 }}
+                      className="rounded-2xl p-5"
+                      style={{ background: C.card, border: `1px solid ${C.border}`, boxShadow: `0 12px 35px ${accent}0d` }}
+                    >
+                      <div className="mb-5 flex items-start justify-between gap-3">
+                        <div>
+                          <p className="text-sm font-bold" style={{ color: C.text }}>{item.language}</p>
+                          <p className="mt-1 font-mono text-[9px] uppercase tracking-[0.14em]" style={{ color: accent }}>
+                            {item.level}
+                          </p>
+                        </div>
+                        <span className="font-mono text-[10px]" style={{ color: C.muted }}>
+                          {String(index + 1).padStart(2, "0")}
+                        </span>
+                      </div>
+                      <div className="h-1.5 overflow-hidden rounded-full" style={{ background: `${accent}12` }}>
+                        <motion.div
+                          className="h-full rounded-full"
+                          style={{ background: accent }}
+                          initial={{ width: 0 }}
+                          whileInView={{ width: `${item.proficiency}%` }}
+                          viewport={{ once: true }}
+                          transition={{ duration: 0.9, delay: 0.15 + index * 0.1, ease: [0.22, 1, 0.36, 1] }}
+                        />
+                      </div>
+                    </motion.div>
+                  );
+                })}
               </div>
             </Reveal>
           </section>
