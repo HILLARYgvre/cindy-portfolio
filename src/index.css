@@ -11,8 +11,8 @@ html {
 
 body {
   font-family: 'Manrope', sans-serif;
-  background: #f6f8f8;
-  color: #172326;
+  background: #fbf8fc;
+  color: #211525;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -34,7 +34,7 @@ body::before {
 }
 
 ::selection {
-  background: rgba(15, 118, 110, 0.22);
+  background: rgba(214, 2, 112, 0.28);
   color: #fff;
 }
 
@@ -124,21 +124,21 @@ body::before {
 .smoke-one {
   top: -14rem;
   right: -11rem;
-  background: radial-gradient(circle, rgba(49, 92, 131, 0.11), rgba(79, 109, 122, 0.05) 48%, transparent 70%);
+  background: radial-gradient(circle, rgba(0, 56, 168, 0.15), rgba(155, 79, 150, 0.07) 48%, transparent 70%);
   animation: smoke-drift 15s ease-in-out infinite alternate;
 }
 
 .smoke-two {
   top: 40%;
   left: -16rem;
-  background: radial-gradient(circle, rgba(15, 118, 110, 0.1), rgba(79, 109, 122, 0.045) 50%, transparent 72%);
+  background: radial-gradient(circle, rgba(214, 2, 112, 0.14), rgba(155, 79, 150, 0.06) 50%, transparent 72%);
   animation: smoke-drift 19s ease-in-out -6s infinite alternate-reverse;
 }
 
 .smoke-three {
   right: 8%;
   bottom: -20rem;
-  background: radial-gradient(circle, rgba(82, 107, 122, 0.09), rgba(49, 92, 131, 0.04) 55%, transparent 72%);
+  background: radial-gradient(circle, rgba(155, 79, 150, 0.13), rgba(0, 56, 168, 0.05) 55%, transparent 72%);
   animation: smoke-pulse 13s ease-in-out infinite alternate;
 }
 
