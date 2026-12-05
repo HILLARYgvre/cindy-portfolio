@@ -10,7 +10,7 @@ import pkOsisCover from "./imports/web-projects/pk-osis-smansa.png";
 import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import Lenis from "lenis";
 import { useState, useEffect, useRef, useCallback } from "react";
-import { useNavigate } from "react-router";
+import { Link, useNavigate } from "react-router";
 
 // ─────────────────────────────────────────────────────────
 //  PORTFOLIO DATA — edit everything here
@@ -544,15 +544,30 @@ export default function App() {
                 </a>
               );
             })}
+            <Link to="/services"
+              className="relative shrink-0 px-3 py-1.5 rounded-lg text-[9px] sm:text-[10px] font-mono font-semibold tracking-wider uppercase transition-all duration-200 whitespace-nowrap cursor-pointer"
+              style={{ color: C.pink, background: `${C.pink}10` }}>
+              Services
+            </Link>
           </div>
-          <button onClick={copyEmail}
-            className="hidden md:flex items-center gap-2 rounded-xl px-3 py-2 text-[9px] font-mono font-semibold uppercase tracking-wider text-white transition-opacity hover:opacity-90"
-            style={{ background: C.text }}>
-            Let&apos;s talk
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
-              <path d="M7 17 17 7M7 7h10v10" />
-            </svg>
-          </button>
+          <div className="hidden md:flex items-center gap-2">
+            <Link to="/services"
+              className="flex items-center gap-1.5 rounded-xl px-3 py-2 text-[9px] font-mono font-semibold uppercase tracking-wider text-white transition-opacity hover:opacity-90 cursor-pointer"
+              style={{ background: C.grad }}>
+              Rate Card
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
+                <path d="M7 17 17 7M7 7h10v10" />
+              </svg>
+            </Link>
+            <button onClick={copyEmail}
+              className="flex items-center gap-2 rounded-xl px-3 py-2 text-[9px] font-mono font-semibold uppercase tracking-wider text-white transition-opacity hover:opacity-90 cursor-pointer"
+              style={{ background: C.text }}>
+              Let&apos;s talk
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
+                <path d="M7 17 17 7M7 7h10v10" />
+              </svg>
+            </button>
+          </div>
         </div>
       </nav>
 
@@ -822,6 +837,70 @@ export default function App() {
                         <path d="m9 18 6-6-6-6" />
                       </svg>
                     </button>
+                  </div>
+                </div>
+              </div>
+            </Reveal>
+          </section>
+
+          {/* ── WEB SERVICES & RATE CARD ── */}
+          <section id="services" className="lg:col-span-12 lg:pt-12">
+            <Reveal delay={80}>
+              <div className="relative overflow-hidden rounded-[28px] p-6 sm:p-8 lg:p-10"
+                style={{
+                  background: C.card,
+                  border: `1px solid ${C.border}`,
+                  boxShadow: "0 20px 60px rgba(15,23,42,0.06)",
+                }}>
+                <div className="absolute inset-x-0 top-0 h-[3px]" style={{ background: C.grad }} />
+                <div className="grid gap-8 lg:grid-cols-[1.2fr_0.8fr] lg:items-center">
+                  <div>
+                    <SectionHeading color={C.pink}>Web Development Services</SectionHeading>
+                    <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight leading-snug mb-3" style={{ color: C.text }}>
+                      Need a Website? Explore My Service Packages &amp; Rate Card.
+                    </h2>
+                    <p className="text-xs sm:text-sm leading-relaxed mb-5 max-w-2xl" style={{ color: C.sub }}>
+                      Open for custom web development orders — from responsive landing pages using a free domain to dynamic websites with live databases and a dedicated Admin Login studio.
+                    </p>
+                    <div className="flex flex-wrap gap-2 mb-6">
+                      {["Starter Presence (Free Domain)", "Dynamic Web + Database", "Full-Stack + Admin Login", "UI/UX Figma Redesign"].map((pkg) => (
+                        <span key={pkg} className="rounded-full px-3 py-1 font-mono text-[10px] font-semibold"
+                          style={{ background: `${C.purple}10`, color: C.purple, border: `1px solid ${C.purple}25` }}>
+                          {pkg}
+                        </span>
+                      ))}
+                    </div>
+                    <Link
+                      to="/services"
+                      className="cursor-pointer inline-flex items-center gap-2.5 rounded-xl px-5 py-3 font-mono text-xs font-bold uppercase tracking-wider text-white transition-transform duration-200 hover:-translate-y-0.5"
+                      style={{ background: C.grad, boxShadow: `0 12px 30px ${C.purple}28` }}
+                    >
+                      View Packages &amp; Order Website
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
+                        <path d="M7 17 17 7M7 7h10v10" />
+                      </svg>
+                    </Link>
+                  </div>
+                  <div className="grid gap-3">
+                    {[
+                      { title: "Using Free Domain & SSL", desc: "Ready to launch free (.netlify.app / .vercel.app) or custom domain setup", accent: C.blue },
+                      { title: "Website with Database", desc: "Real-time cloud database for catalogs, organizations & interactive forms", accent: C.purple },
+                      { title: "Admin Login & Studio", desc: "Update photos, profiles & content yourself with zero coding required", accent: C.pink },
+                    ].map((item) => (
+                      <div key={item.title} className="rounded-2xl p-4 flex items-start gap-3"
+                        style={{ background: "#faf6fc", border: `1px solid ${C.border}` }}>
+                        <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full"
+                          style={{ background: `${item.accent}18` }}>
+                          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke={item.accent} strokeWidth="2.5" aria-hidden>
+                            <path d="m5 12 4 4L19 6" />
+                          </svg>
+                        </span>
+                        <div>
+                          <p className="text-xs font-bold" style={{ color: C.text }}>{item.title}</p>
+                          <p className="text-[11px] leading-snug mt-0.5" style={{ color: C.sub }}>{item.desc}</p>
+                        </div>
+                      </div>
+                    ))}
                   </div>
                 </div>
               </div>
